@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic The Hedgehog - Full Screen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+        }
+        
+        #sonic-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #sonic-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div id="sonic-container">
+        <iframe id="sonic-frame" src="Sonic The Hedgehog.html" allowfullscreen></iframe>
+    </div>
+    
+    <script>
+        // Ensure the iframe loads properly and handle any loading issues
+        window.addEventListener('load', function() {
+            const iframe = document.getElementById('sonic-frame');
+            
+            // Try to autoplay any media in the iframe
+            iframe.addEventListener('load', function() {
+                try {
+                    // Attempt to focus the iframe to enable autoplay
+                    iframe.contentWindow.focus();
+                    
+                    // If there's audio/video, try to play it
+                    const mediaElements = iframe.contentDocument.querySelectorAll('video, audio');
+                    mediaElements.forEach(media => {
+                        media.play().catch(e => console.log('Autoplay prevented:', e));
+                    });
+                } catch (e) {
+                    console.log('Could not access iframe content:', e);
+                }
+            });
+        });
+        
+        // Handle window resize to maintain full screen
+        window.addEventListener('resize', function() {
+            const container = document.getElementById('sonic-container');
+            const iframe = document.getElementById('sonic-frame');
+            
+            container.style.width = window.innerWidth + 'px';
+            container.style.height = window.innerHeight + 'px';
+            iframe.style.width = window.innerWidth + 'px';
+            iframe.style.height = window.innerHeight + 'px';
+        });
+    </script>
+</body>
+</html>
+
